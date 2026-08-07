@@ -26,10 +26,21 @@ $$
 ```powershell
 python -m pip install -e .[dev]
 python scripts/run_open_loop.py
+python scripts/generate_sensor_data.py
 pytest
 ```
 
 输出图位于 `results/open_loop_response.png`。
+
+## Week 2：传感器数据质量
+
+`scripts/generate_sensor_data.py` 从同一真值轨迹生成两路温度传感器观测：
+
+- 独立高斯测量噪声；
+- 随机通信缺失（CSV 中为 `NaN`）；
+- 线性校准偏置漂移。
+
+输出 `data/simulated_sensor_data.csv` 与 `results/sensor_data_quality.png`。真值列只用于离线评估，后续在线滤波器不能使用它们。
 
 ## 当前结构
 
