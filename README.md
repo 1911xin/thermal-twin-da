@@ -28,6 +28,8 @@ python -m pip install -e .[dev]
 python scripts/run_open_loop.py
 python scripts/generate_sensor_data.py
 python scripts/run_kalman_filter.py
+python scripts/run_extended_kalman_filter.py
+python scripts/run_augmented_ekf.py
 pytest
 ```
 
